@@ -7298,6 +7298,38 @@
           }
         ]
       },
+      "EventContextOsInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "`iOS`, `Android`.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "version": {
+            "description": "`17.4.1`.",
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "additionalProperties": false
+      },
+      "EventContextLibraryInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "`kirora-web`, `kirora-ios`, `kirora-node`.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "version": {
+            "description": "`1.4.0`.",
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "additionalProperties": false
+      },
       "EventContextInput": {
         "type": "object",
         "properties": {
@@ -7411,20 +7443,7 @@
           },
           "os": {
             "description": "Mobile: the operating system.",
-            "type": "object",
-            "properties": {
-              "name": {
-                "description": "`iOS`, `Android`.",
-                "type": "string",
-                "maxLength": 64
-              },
-              "version": {
-                "description": "`17.4.1`.",
-                "type": "string",
-                "maxLength": 64
-              }
-            },
-            "additionalProperties": false
+            "$ref": "#/components/schemas/EventContextOsInput"
           },
           "screen": {
             "description": "Mobile: the screen in points (iOS) or pixels (Android), and its scale.",
@@ -7449,18 +7468,8 @@
             "additionalProperties": false
           },
           "library": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string",
-                "maxLength": 64
-              },
-              "version": {
-                "type": "string",
-                "maxLength": 64
-              }
-            },
-            "additionalProperties": false
+            "description": "The Kirora SDK or server library that sent the event; Kirora fills it in for its own.",
+            "$ref": "#/components/schemas/EventContextLibraryInput"
           },
           "ip": {
             "type": "string",
@@ -23919,6 +23928,38 @@
         ],
         "additionalProperties": false
       },
+      "EventContextOs": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "`iOS`, `Android`.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "version": {
+            "description": "`17.4.1`.",
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "additionalProperties": false
+      },
+      "EventContextLibrary": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "`kirora-web`, `kirora-ios`, `kirora-node`.",
+            "type": "string",
+            "maxLength": 64
+          },
+          "version": {
+            "description": "`1.4.0`.",
+            "type": "string",
+            "maxLength": 64
+          }
+        },
+        "additionalProperties": false
+      },
       "EventContext": {
         "type": "object",
         "properties": {
@@ -24033,20 +24074,7 @@
           },
           "os": {
             "description": "Mobile: the operating system.",
-            "type": "object",
-            "properties": {
-              "name": {
-                "description": "`iOS`, `Android`.",
-                "type": "string",
-                "maxLength": 64
-              },
-              "version": {
-                "description": "`17.4.1`.",
-                "type": "string",
-                "maxLength": 64
-              }
-            },
-            "additionalProperties": false
+            "$ref": "#/components/schemas/EventContextOs"
           },
           "screen": {
             "description": "Mobile: the screen in points (iOS) or pixels (Android), and its scale.",
@@ -24071,18 +24099,8 @@
             "additionalProperties": false
           },
           "library": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string",
-                "maxLength": 64
-              },
-              "version": {
-                "type": "string",
-                "maxLength": 64
-              }
-            },
-            "additionalProperties": false
+            "description": "The Kirora SDK or server library that sent the event; Kirora fills it in for its own.",
+            "$ref": "#/components/schemas/EventContextLibrary"
           },
           "ip": {
             "type": "string",
