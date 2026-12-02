@@ -15750,7 +15750,19 @@
             }
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "emails"
+            ]
+          },
+          {
+            "required": [
+              "phones"
+            ]
+          }
+        ]
       },
       "DeleteSuppressionsInput": {
         "type": "object",
@@ -15774,7 +15786,19 @@
             }
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "emails"
+            ]
+          },
+          {
+            "required": [
+              "phones"
+            ]
+          }
+        ]
       },
       "CreateWebhookInput": {
         "type": "object",
@@ -42945,11 +42969,7 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "type": "boolean"
             },
             "in": "query",
             "name": "suppressed",
@@ -48051,11 +48071,7 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "type": "boolean"
             },
             "in": "query",
             "name": "recorded",
@@ -54563,12 +54579,7 @@
           },
           {
             "schema": {
-              "default": "false",
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "type": "boolean"
             },
             "in": "query",
             "name": "archived",
@@ -54588,11 +54599,7 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "type": "boolean"
             },
             "in": "query",
             "name": "pendingAgentReview",
@@ -58666,11 +58673,7 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "type": "boolean"
             },
             "in": "query",
             "name": "pendingAgentReview",
@@ -60931,11 +60934,7 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "type": "boolean"
             },
             "in": "query",
             "name": "includeRemovedSteps",
@@ -66462,12 +66461,7 @@
           },
           {
             "schema": {
-              "default": "false",
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "type": "boolean"
             },
             "in": "query",
             "name": "archived",
@@ -68632,11 +68626,7 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "type": "boolean"
             },
             "in": "query",
             "name": "sent",
@@ -68645,11 +68635,7 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "type": "boolean"
             },
             "in": "query",
             "name": "delivered",
@@ -68658,11 +68644,7 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "type": "boolean"
             },
             "in": "query",
             "name": "bounced",
@@ -68671,11 +68653,7 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "type": "boolean"
             },
             "in": "query",
             "name": "complained",
@@ -68684,11 +68662,7 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "type": "boolean"
             },
             "in": "query",
             "name": "opened",
@@ -68697,11 +68671,7 @@
           },
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "type": "boolean"
             },
             "in": "query",
             "name": "clicked",
@@ -71640,11 +71610,7 @@
         "parameters": [
           {
             "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "type": "boolean"
             },
             "in": "query",
             "name": "hidden",
